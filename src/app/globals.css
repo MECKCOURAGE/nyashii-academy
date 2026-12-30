@@ -1,0 +1,776 @@
+@import "tailwindcss";
+
+@theme {
+  /* =========================
+     Brand Colors
+     (the browns of the Nyashii logo and the live nyashii.com theme)
+     ========================= */
+
+  --color-leather: #654321;
+  --color-logo: #6b4e27;
+  --color-espresso: #2a1b0e;
+  --color-tan: #cba987;
+  --color-sand: #9d7b59;
+
+  /* =========================
+     Backgrounds
+     (the page is white; the tints are lighter steps of the tan, for bands and surfaces)
+     ========================= */
+
+  --color-tint-1: #faf6f3;
+  --color-tint-2: #f5eee7;
+  --color-tint-3: #eaddcf;
+  /* The light text on the dark footer. */
+  --color-paper: #faf6f0;
+
+  /* =========================
+     Status
+     (a confirmed payment or a verified certificate; a mistake or a missing record)
+     ========================= */
+
+  --color-success: #1e6b45;
+  --color-success-tint: #e8f2ec;
+  --color-danger: #a3341f;
+  --color-danger-tint: #faece8;
+
+  /* =========================
+     Class badges
+     (one colour per class, taken from the leathers and suedes: a pale fill and dark words)
+     ========================= */
+  --color-olive: #434f1c;
+  --color-olive-tint: #dde6bd;
+  --color-clay: #7d3416;
+  --color-clay-tint: #f8cfb3;
+  --color-teal: #17494d;
+  --color-teal-tint: #c3e0df;
+  --color-burgundy: #721d38;
+  --color-burgundy-tint: #f2cad4;
+
+  /* =========================
+     Motion
+     ========================= */
+
+  /* Every movement on the site slows into place on this one curve. */
+  --ease-weighted: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  /* =========================
+     Font (the variable comes from next/font in fonts.ts)
+     ========================= */
+
+  /* The site's one typeface. */
+  --font-ui: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* =========================
+     Colours that change on dark blocks (see `on-dark` below)
+     ========================= */
+
+  --color-accent: var(--accent);
+  --color-hairline: var(--hairline);
+  --color-muted: var(--muted);
+}
+
+:root {
+  /*
+   * Room the header takes at the top of the screen: the navigation bar (66px) with 12px above
+   * it. The home page's hero runs up behind it by this much, and sticky columns leave it clear.
+   */
+  --header-h: 78px;
+  /* Space between page content and the screen edge: 16px on phones, 40px on tablets, 64px on desktops. */
+  --gutter: 16px;
+  /* Widest the content column gets. */
+  --content-max: 1200px;
+  /* On the light backgrounds: quieter text, thin rules, small marks, the focus ring. */
+  --muted: #7c5f42;
+  --hairline: rgb(101 67 33 / 0.16);
+  --accent: var(--color-sand);
+  --focus: var(--color-leather);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 64px;
+  }
+}
+
+@utility container-site {
+  width: min(var(--content-max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/*
+ * Put this on a dark block (the leather alumni band, the footer). Quieter text, thin rules,
+ * small marks and the focus ring switch to their light versions for everything inside it.
+ */
+@utility on-dark {
+  --muted: rgb(255 255 255 / 0.8);
+  --hairline: rgb(255 255 255 / 0.2);
+  --accent: var(--color-tan);
+  --focus: var(--color-tan);
+}
+
+@layer base {
+  html {
+    background: var(--color-white);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-leather);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgb(203 169 135 / 0.5);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* A link to a section stops with the section clear of the header that stays on screen. */
+  :where([id]) {
+    scroll-margin-top: 96px;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+/* A plain fade: an opened answer, a newly chosen class, movement under reduced motion. */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility animate-fade {
+  animation: fade 0.5s var(--ease-weighted) both;
+}
+
+/*
+ * Text styles. Every piece of text on the site uses one of these: a size and line
+ * height from Tailwind's type scale, and a weight. Step up on wider screens with a variant,
+ * e.g. `heading-5 md:heading-4 lg:heading-3`.
+ */
+
+/*
+ * Display: the hero headline only. It grows with the screen so each
+ * of its three lines stays on one line beside the picture.
+ */
+@utility display {
+  font-size: clamp(2.125rem, 11.2vw, 2.75rem);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+
+  @media (min-width: 768px) {
+    font-size: 4rem;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: clamp(3.5rem, 5.4vw, 4.75rem);
+  }
+}
+
+/* Headings: page and section headings, largest to smallest. */
+@utility heading-2 {
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@utility heading-3 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@utility heading-4 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@utility heading-5 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@utility heading-6 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* Titles: card titles, list item titles, labels that lead a block, navigation items. */
+@utility title-1 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+}
+
+@utility title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+}
+
+@utility title-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+
+@utility title-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+@utility title-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+/* Body: running text. Within each size, the first is the strongest weight. */
+@utility body-1 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+@utility body-2 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+@utility body-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+@utility body-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+@utility body-5 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+@utility body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+/* A larger body size, for the opening line under a page's headline. */
+@utility body-7 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+/* Buttons: the text inside a button, and nothing else. */
+@utility button-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+@utility button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+/* The words on every button: small capitals, spaced out a little. */
+@utility button-caps {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+/* Captions: labels above headings, prices, counts, helper text and fine print. */
+@utility caption-1 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+@utility caption-2 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+@utility caption-3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+@utility caption-4 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+@utility caption-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+/*
+ * Lenis hides the page's overflow while it is stopped (the phone menu is open), which removes
+ * the scrollbar and makes the page jump sideways when it comes back. A stopped Lenis already
+ * cancels wheel and touch scrolling on its own, so keep the scrollbar and the layout still.
+ * Outside any @layer on purpose: lenis.css is not layered, and layered rules cannot outrank it.
+ */
+html.lenis.lenis-stopped:not(.lenis-autoToggle) {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* The top of a page rises into place when it opens. Stagger with [--enter-delay:...]. */
+@property --enter-delay {
+  syntax: "<time>";
+  /* A delay belongs to the element it is written on, not to what is inside it. */
+  inherits: false;
+  initial-value: 0s;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@utility animate-enter {
+  animation: enter 0.7s var(--ease-weighted) both;
+  /* The "0s" is for older browsers that do not know @property; elsewhere it is never used. */
+  animation-delay: var(--enter-delay, 0s);
+}
+
+/*
+ * Scroll reveal (ui/scroll-reveal.tsx): a block waiting below the screen is marked "pending",
+ * and rises 32px while fading in the first time it scrolls into view. Without JavaScript nothing
+ * is ever marked, so the content is simply there.
+ */
+[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-weighted) var(--reveal-delay, 0ms),
+    transform 0.7s var(--ease-weighted) var(--reveal-delay, 0ms);
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+/*
+ * The hover underline, for the footer links only. Buttons, the navigation and
+ * other links show a background or a colour on hover instead.
+ *
+ * Put `link-underline` on the element that holds the words. The line is hidden until the pointer
+ * or the keyboard reaches the words, or the link or button they sit in; then it grows from left
+ * to right in 300ms, and draws back the same way when the pointer leaves.
+ *
+ *   <a href="/register" className="block py-2"><span className="link-underline">Register</span></a>
+ *
+ * The line is drawn under the words and only ever scaled, so nothing around it moves. Its colour
+ * is the accent: sand on light backgrounds, tan on dark ones.
+ */
+@utility link-underline {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: max(1.5px, 0.075em);
+    border-radius: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 300ms ease-out;
+    pointer-events: none;
+  }
+
+  /* Touch screens have no hover: there the line would stay behind after a tap. */
+  @media (hover: hover) {
+    &:hover::after,
+    :where(a, button):hover &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &:focus-visible::after,
+  :where(a, button):focus-visible &::after {
+    transform: scaleX(1);
+  }
+
+  /* With reduced motion the line simply appears and disappears. */
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+/* An open question in the FAQ: the answer fades in. */
+details[open] > [data-answer] {
+  animation: fade 0.5s var(--ease-weighted) both;
+}
+
+/* =====================================================================================
+   The hero's pictures (screens/home/components/hero-stage.tsx)
+   ===================================================================================== */
+
+/*
+ * The shoe pictures take turns in one frame. Each is cut into six pattern pieces
+ * (hero-pieces.ts). A picture arrives as loose pieces that come together; three seconds later it
+ * breaks apart while the next one arrives. hero-stage.tsx only says what state each picture is
+ * in (`data-state`: "in", "out" or "idle"); everything that moves is written here, and only
+ * ever moves, turns or fades, which is what keeps it smooth on a phone.
+ *
+ * A piece waits, and leaves, a few steps from its place and turned: `--x` steps across, `--y`
+ * steps up or down, turned by `--r` (each piece's own numbers are in hero-pieces.ts). How long a
+ * step is, is set here: `--ux` to the right, `--ux-left` to the left, `--uy` up and down.
+ *
+ * The steps are sized so that no piece ever reaches the words or the buttons. On phones and
+ * tablets the buttons are just above the frame, so the steps up and down are tiny and the pieces
+ * come in from the sides. On wide screens the headline is to the left of the frame, so the steps
+ * to the left are short and the pieces have more room above, below and to the right.
+ *
+ * TIMING. A piece travels for 780ms and the pieces set off 44ms apart, so the picture is whole
+ * after a second; it breaks apart in half a second (420ms, 16ms apart). hero-stage.tsx holds the
+ * same numbers: change them together.
+ */
+[data-hero-frame] {
+  --ux: 4px;
+  --ux-left: 4px;
+  --uy: 1.5px;
+  /* The frame's corners: a share of the frame, so they match the pieces' cut corners at any size. */
+  --hero-corner: 5% / 6.667%;
+}
+
+@media (min-width: 1024px) {
+  [data-hero-frame] {
+    --ux: 6px;
+    --ux-left: 3.5px;
+    --uy: 6px;
+  }
+}
+
+[data-hero-back],
+[data-hero-base] {
+  border-radius: var(--hero-corner);
+}
+
+/* A picture that is neither arriving nor leaving is not drawn at all. */
+[data-hero-slide] {
+  visibility: hidden;
+}
+
+[data-hero-slide][data-state="in"] {
+  z-index: 2;
+  visibility: visible;
+}
+
+[data-hero-slide][data-state="out"] {
+  z-index: 1;
+  visibility: visible;
+}
+
+/* The whole photograph shows once the pieces have met, and covers the hairlines between them. */
+[data-hero-base] {
+  opacity: 0;
+}
+
+[data-state="in"] > [data-hero-base] {
+  animation: hero-show 120ms linear 880ms both;
+}
+
+[data-state="in"] [data-hero-piece] {
+  animation: piece-in 780ms cubic-bezier(0.45, 0, 0.15, 1) calc(var(--i) * 44ms) both;
+  will-change: translate, rotate, opacity;
+}
+
+[data-state="out"] [data-hero-piece] {
+  animation: piece-out 420ms cubic-bezier(0.5, 0, 0.8, 0.3) calc(var(--i) * 16ms) both;
+  will-change: translate, rotate, opacity;
+}
+
+@keyframes piece-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--x) * var(--step)) calc(var(--y) * var(--uy));
+    rotate: var(--r);
+    scale: 0.94;
+  }
+  14% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+@keyframes piece-out {
+  from {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: calc(var(--x) * var(--step)) calc(var(--y) * var(--uy));
+    rotate: var(--r);
+    scale: 0.94;
+  }
+}
+
+@keyframes hero-show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-hide {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* The stitches along the seams: there as the pieces lock together, gone a moment later. */
+[data-hero-seams] {
+  opacity: 0;
+}
+
+[data-hero-seams][data-on="true"] {
+  animation: seam-flash 1100ms ease-out both;
+}
+
+@keyframes seam-flash {
+  from {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  40% {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/*
+ * The date seal is pressed onto the frame once the first picture is whole. It only holds its
+ * first frame until it starts (fill "backwards"), then the element's own classes take over.
+ */
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.5;
+    rotate: -18deg;
+  }
+}
+
+@utility animate-stamp {
+  animation: stamp 0.7s var(--ease-weighted) 1000ms backwards;
+}
+
+/* The words around the seal turn slowly, once every 28 seconds. */
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@utility animate-turn {
+  animation: turn 28s linear infinite;
+}
+
+/*
+ * The first film moves with the scroll (components/ui/scroll-film.tsx). The numbers are those of
+ * the Belle Visuals site: 90% to full size and back, a drift of 80px either way (half that on
+ * phones), a fade over the first and last fifth. 0% is the film touching the bottom of the
+ * screen, 50% the middle of the screen, 100% the film leaving at the top.
+ */
+@keyframes film-scroll {
+  0% {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 var(--film-drift);
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  50% {
+    scale: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 calc(-1 * var(--film-drift));
+  }
+}
+
+.film-track {
+  --film-drift: 40px;
+  view-timeline: --film block;
+
+  @media (min-width: 768px) {
+    --film-drift: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Without scroll-driven animations: a paused animation, moved along by --film-progress. */
+  .film-mover {
+    animation: film-scroll 1s linear calc(var(--film-progress, 0.5) * -1s) both paused;
+    will-change: translate, scale, opacity;
+  }
+
+  @supports (animation-timeline: view()) {
+    .film-mover {
+      animation: film-scroll linear both;
+      animation-timeline: --film;
+    }
+  }
+}
+
+/* A grey block standing in for text that is on its way (a payment being confirmed, a search). */
+@keyframes pulse-soft {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility animate-pulse-soft {
+  animation: pulse-soft 0.9s var(--ease-weighted) infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Movement is replaced by a plain fade. */
+  .animate-enter,
+  .animate-stamp {
+    animation-name: fade;
+    animation-delay: 0s;
+  }
+
+  /* The hero's pictures: no pieces and no stitches, one picture fades out as the next fades in. */
+  [data-hero-pieces],
+  [data-hero-seams] {
+    display: none;
+  }
+
+  [data-state="in"] > [data-hero-base] {
+    animation: hero-show 600ms ease both;
+  }
+
+  [data-state="out"] > [data-hero-base] {
+    animation: hero-hide 600ms ease both;
+  }
+
+  .animate-turn,
+  .animate-pulse-soft {
+    animation: none;
+  }
+
+  [data-reveal] {
+    transition-property: opacity !important;
+    transition-duration: 0.6s !important;
+  }
+
+  [data-reveal="pending"] {
+    transform: none;
+  }
+}
