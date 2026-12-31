@@ -21,8 +21,9 @@ export const included = {
   note: "No hidden charges.",
   items: [
     { icon: "toolkit", text: "A mini shoemaking toolkit to take home" },
-    { icon: "shirt", text: "A branded Nyashii Academy t-shirt" },
-    { icon: "materials", text: "All raw materials for their final practical project" },
+    { icon: "lessons", text: "Step-by-step lessons on leathercraft basics & fundamentals" },
+    { icon: "training", text: "Hands-on training with shoemaking and bag-making tools and machinery" },
+    { icon: "materials", text: "All materials for their final graduation project" },
     { icon: "certificate", text: "A Certificate of Completion with a unique QR verification code" },
   ] satisfies IconItem[],
 };

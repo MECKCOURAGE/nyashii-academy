@@ -33,7 +33,7 @@ export const faqs: Faq[] = [
   {
     question: "Are tools and materials included?",
     answer:
-      "Yes. Your fee covers a mini toolkit, a branded Nyashii Academy t-shirt, all raw materials for your final project, and your Certificate of Completion. No hidden charges.",
+      "Yes. Your fee covers a mini toolkit, all materials for your final graduation project, and your Certificate of Completion. No hidden charges.",
   },
   {
     question: "How do I register and pay?",

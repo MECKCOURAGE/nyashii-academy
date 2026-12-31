@@ -1,8 +1,8 @@
 "use client";
 
-import { nigerianStates } from "@/data/nigeria";
 import { register } from "@/data/register";
-import { DateField, FixedField, PhoneField, SelectField, TextField } from "./form-fields";
+import { DateField, PhoneField, SelectField, TextField } from "./form-fields";
+import { CountryField, StateField } from "./place-fields";
 
 /* The first two steps of the registration form. The third is payment-fields.tsx. */
 
@@ -10,7 +10,6 @@ const { fields } = register;
 
 const toOptions = (words: string[]) => words.map((word) => ({ value: word, label: word }));
 const genders = toOptions(fields.gender.options);
-const states = toOptions(nigerianStates);
 
 /** Two fields beside each other, one under the other on phones. */
 const pairCls = "grid gap-x-4 gap-y-3 sm:grid-cols-2";
@@ -33,13 +32,12 @@ export function PersonalStep() {
 }
 
 export function LocationStep() {
-  const { country, state, city } = fields;
   return (
     <div className="grid gap-3">
-      <FixedField name="country" label={country.label}  />
+      <CountryField />
       <div className={pairCls}>
-        <SelectField name="state" {...state} options={states} />
-        <TextField name="city" {...city} autoComplete="address-level2" />
+        <StateField />
+        <TextField name="city" {...fields.city} autoComplete="address-level2" />
       </div>
     </div>
   );

@@ -2,7 +2,6 @@
 
 The website of the Nyashii Leather Academy: the home page, registration and payment, and public
 certificate verification. Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
-
 ## Run it
 
 ```bash

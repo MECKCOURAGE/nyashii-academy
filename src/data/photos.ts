@@ -45,7 +45,7 @@ export const photos = {
 } satisfies Record<string, Photo>;
 
 /*
- * The hero's nine pictures: the team first, then eight shoes, in the order they take their turns (screens/home/components/
+ * The hero's twelve pictures: the team, three from the workshop, then eight shoes, in the order they take their turns (screens/home/components/
  * hero-stage.tsx). Each has the same 4:3 frame, with the
  * shoe in the middle at about the same size, kept in public/images/hero. The slippers were
  * photographed from above, so their picture is turned a quarter turn to lie along the frame.
@@ -63,6 +63,27 @@ export const heroPhotos: Photo[] = [
     caption: "The Nyashii Leather team",
     width: 1200,
     height: 900,
+  },
+  {
+    src: "/images/hero/hands.jpg",
+    alt: "Two hands pressing brass-studded leather panels into place on a workbench",
+    caption: "Each panel worked by hand",
+    width: 756,
+    height: 567,
+  },
+  {
+    src: "/images/hero/label.jpg",
+    alt: "A sewing machine stitching a leather Nyashii label onto brown leather",
+    caption: "Stitched with our name",
+    width: 756,
+    height: 567,
+  },
+  {
+    src: "/images/hero/artisan.jpg",
+    alt: "An artisan in a leather Nyashii apron guiding leather through a sewing machine",
+    caption: "Sewn by our own artisans",
+    width: 816,
+    height: 612,
   },
   {
     src: "/images/hero/sole.jpg",

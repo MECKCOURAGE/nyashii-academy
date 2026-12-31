@@ -1,6 +1,8 @@
 export interface NavLink {
   label: string;
   href: string;
+  /** On another site: it opens in a new tab. */
+  external?: boolean;
 }
 
 export interface SocialLink {

@@ -11,8 +11,10 @@ import { useEffect, useRef, type ReactNode } from "react";
  * browsers that cannot do that yet, this code tells the same animation how far along it should be
  * (`--film-progress`, 0 as the block enters the screen to 1 as it leaves). In the others it only
  * asks for two more frames after a scroll: Safari can otherwise stop one step short.
+ *
+ * With `phoneOnly` it stands still from 768px up.
  */
-export default function ScrollFilm({ children }: { children: ReactNode }) {
+export default function ScrollFilm({ phoneOnly = false, children }: { phoneOnly?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,7 +48,7 @@ export default function ScrollFilm({ children }: { children: ReactNode }) {
 
   return (
     <div ref={ref} className="film-track">
-      <div className="film-mover">{children}</div>
+      <div className={`film-mover ${phoneOnly ? "md:animate-none! md:will-change-auto!" : ""}`}>{children}</div>
     </div>
   );
 }

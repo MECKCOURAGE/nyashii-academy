@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import { BookOpenTextIcon } from "@phosphor-icons/react/dist/ssr/BookOpenText";
 import { CertificateIcon } from "@phosphor-icons/react/dist/ssr/Certificate";
+import { HammerIcon } from "@phosphor-icons/react/dist/ssr/Hammer";
 import { PackageIcon } from "@phosphor-icons/react/dist/ssr/Package";
-import { TShirtIcon } from "@phosphor-icons/react/dist/ssr/TShirt";
 import { ToolboxIcon } from "@phosphor-icons/react/dist/ssr/Toolbox";
 import Button from "@/components/ui/button";
 import { cardCls } from "@/components/ui/card";
@@ -14,7 +15,8 @@ import { hero, included, steps } from "@/data/home";
 /** The picture for each thing a student gets, by the `icon` name it carries in data/home.ts. */
 const icons: Record<string, ReactNode> = {
   toolkit: <ToolboxIcon size={20} />,
-  shirt: <TShirtIcon size={20} />,
+  lessons: <BookOpenTextIcon size={20} />,
+  training: <HammerIcon size={20} />,
   materials: <PackageIcon size={20} />,
   certificate: <CertificateIcon size={20} />,
 };
@@ -22,7 +24,7 @@ const icons: Record<string, ReactNode> = {
 /**
  * Joining the Academy, in one band: "Three steps to your spot" on the left (register, pay,
  * start, numbered down a line, then the Register button) and, in a card beside them, "Every
- * Student Gets (No Extra Fees)": the four things the fee covers. Below desktop the card comes
+ * Student Gets (No Extra Fees)": the five things the fee covers. Below desktop the card comes
  * after the steps.
  *
  * Links to /#how land on the band, and links to /#included on the card.

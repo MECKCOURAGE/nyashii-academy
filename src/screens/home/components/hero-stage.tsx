@@ -27,7 +27,7 @@ const FADE_MS = 600;
 const SIZES = "(min-width: 1536px) 640px, (min-width: 1024px) 44vw, (min-width: 640px) 576px, 100vw";
 
 /**
- * The hero's picture: the team, then shoes, taking turns in one frame.
+ * The hero's picture: the team, the workshop, then shoes, taking turns in one frame.
  *
  * A picture arrives as six loose pieces that come together (about a second), stays whole for
  * three seconds, then breaks apart while the next one arrives, round and round. The frame sits
@@ -276,7 +276,7 @@ export default function HeroStage({
             {auto ? <PauseIcon size={16} weight="fill" /> : <PlayIcon size={16} weight="fill" />}
           </button>
 
-          {/* One mark per picture: a short bar for the one showing, a dot for each of the others. */}
+          {/* One mark per picture: a short bar for the one showing, a dot for each of the others. On narrow phones they share the width beside the button. */}
           {photos.map((photo, i) => (
             <button
               key={photo.src}
@@ -284,11 +284,12 @@ export default function HeroStage({
               aria-label={`Show picture ${i + 1} of ${photos.length}: ${photo.caption}`}
               aria-pressed={i === shown}
               onClick={() => choose(i)}
-              className="group/mark grid h-11 w-6 cursor-pointer place-items-center rounded-full"
+              style={{ width: `min(1.5rem, calc((100cqw - 2.75rem) / ${photos.length}))` }}
+              className="group/mark grid h-11 cursor-pointer place-items-center rounded-full"
             >
               <span
                 className={`h-1.5 rounded-full transition-[width,background-color] duration-500 ease-weighted ${
-                  i === shown ? "w-5 bg-leather" : "w-1.5 bg-leather/30 group-hover/mark:bg-leather/60"
+                  i === shown ? "w-4.5 bg-leather" : "w-1.5 bg-leather/30 group-hover/mark:bg-leather/60"
                 }`}
               />
             </button>
