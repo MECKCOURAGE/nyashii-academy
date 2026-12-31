@@ -57,7 +57,8 @@ function play(v: HTMLVideoElement, film: Film, onRefused: () => void) {
  * still picture with a play button in the middle. The poster shows until the first frame is ready.
  *
  * The whole picture shows, never cropped, unless `cover` is set: then the film fills its frame, and
- * where the frame is lower than the film the top is cut (the shoes stand at the bottom). Give the frame its size with `className`. Where
+ * where the frame is lower than the film the top is cut (the shoes stand at the bottom). Give the frame its size with `className`.
+ * With `coverOnPhones` it fills its frame below 768px only, cut evenly above and below. Where
  * the frame is wider than the film, `glow` fills the sides with the film's own colours, blurred.
  */
 export default function VideoPlayer({
@@ -65,6 +66,7 @@ export default function VideoPlayer({
   sizes,
   glow = false,
   cover = false,
+  coverOnPhones = false,
   className = "",
 }: {
   film: Film;
@@ -73,6 +75,8 @@ export default function VideoPlayer({
   glow?: boolean;
   /** Fill the frame, cutting the top of the film where the frame is lower. */
   cover?: boolean;
+  /** The same below 768px only, keeping the middle of the film. */
+  coverOnPhones?: boolean;
   className?: string;
 }) {
   const frame = useRef<HTMLDivElement>(null);
@@ -91,7 +95,9 @@ export default function VideoPlayer({
   const reducedMotion = useReducedMotion();
   const pageVisible = usePageVisible();
 
-  const fitCls = cover ? "object-cover object-bottom" : "object-contain";
+  const fitCls = cover
+    ? "object-cover object-bottom"
+    : `object-contain ${coverOnPhones ? "max-md:object-cover" : ""}`;
   const wanted = choice ?? !reducedMotion;
   const shouldPlay = wanted && inView && pageVisible && !large;
 
@@ -182,7 +188,7 @@ export default function VideoPlayer({
         )}
 
         <div
-          className={`relative mx-auto h-full max-w-full ${glow ? meltCls : ""}`}
+          className={`relative mx-auto h-full max-w-full ${glow ? meltCls : ""} ${coverOnPhones ? "max-md:w-full" : ""}`}
           style={cover ? undefined : { aspectRatio: `${film.width} / ${film.height}` }}
         >
           <Image

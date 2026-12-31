@@ -20,8 +20,10 @@ export const register = {
     phone: { label: "WhatsApp Number", info: "The number you use on WhatsApp. For a number outside Nigeria, change the country code first." },
     dob: { label: "Date of Birth", },
     gender: { label: "Gender", placeholder: "Choose one", options: ["Male", "Female"] },
-    country: { label: "Country", value: "Nigeria"},
-    state: { label: "State", placeholder: "Choose your state" },
+    country: { label: "Country", search: "Search country" },
+    state: { label: "State", placeholder: "Choose your state", search: "Search state" },
+    /** In place of "State" for every country but Nigeria. */
+    region: { label: "State or Region", placeholder: "Choose your state or region", search: "Search state or region", loading: "Loading the list" },
     city: { label: "City" },
     /* Not asked: every registration is for this class. The result screen repeats it. */
     classChoice: { label: "Class", value: "Beginners Class (8th Feb 2027)" },

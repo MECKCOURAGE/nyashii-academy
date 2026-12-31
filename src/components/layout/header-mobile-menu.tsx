@@ -51,11 +51,13 @@ export default function HeaderMobileMenu({
               <li key={item.href} style={{ transitionDelay: wait(i) }} className={riseCls}>
                 <SectionLink
                   href={item.href}
+                  {...(item.external && { target: "_blank", rel: "noopener" })}
                   onClick={onNavigate}
                   aria-current={isCurrent(pathname, item) ? "page" : undefined}
                   className="heading-5 block rounded-lg py-2 aria-[current=page]:text-sand"
                 >
                   {item.label}
+                  {item.external && <span className="sr-only"> (opens in a new tab)</span>}
                 </SectionLink>
               </li>
             ))}

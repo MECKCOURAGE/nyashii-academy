@@ -7,7 +7,7 @@ import type { NavLink, SocialLink } from "./types";
  * store.
  */
 
-/** The main store. The Academy's footer links back to it. */
+/** The main store. The navigation bar and the footer link back to it. */
 const STORE_URL = "https://www.nyashii.com";
 
 export const site = {
@@ -78,6 +78,7 @@ export const navLinks: NavLink[] = [
   { label: "Curriculum", href: "/#curriculum" },
   { label: "FAQ", href: "/#faq" },
   { label: "Verify a Certificate", href: VERIFY_HREF },
+  { label: "Visit Store", href: STORE_URL, external: true },
 ];
 
 /** Footer "Academy": the pages and sections of this site. */

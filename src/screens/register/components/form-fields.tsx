@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, type ComponentProps } from "react";
-import { LockSimpleIcon } from "@phosphor-icons/react/dist/ssr/LockSimple";
 import { useController, useFormContext } from "react-hook-form";
 import DateInput from "@/components/ui/date-input";
 import { Field, describe, type FieldText } from "@/components/ui/field";
@@ -127,30 +126,6 @@ export function PhoneField(text: Omit<Props, "name">) {
         aria-required="true"
         {...describe("phone", { hint: text.hint, error })}
       />
-    </Field>
-  );
-}
-
-/** A value the visitor can see but not change. */
-export function FixedField({ name, ...text }: Props) {
-  const { value } = useField(name);
-  return (
-    <Field id={name} {...text}>
-      <div className="relative">
-        <input
-          id={name}
-          type="text"
-          value={value}
-          disabled
-          className="body-6 min-h-12 w-full cursor-not-allowed rounded-full border border-hairline bg-tint-3/50 px-5 py-3 pr-12 text-muted opacity-100 [-webkit-text-fill-color:var(--muted)]"
-          {...describe(name, text)}
-        />
-        <LockSimpleIcon
-          size={18}
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 text-muted"
-        />
-      </div>
     </Field>
   );
 }

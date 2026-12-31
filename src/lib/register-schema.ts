@@ -3,6 +3,7 @@ import { nigerianStates } from "@/data/nigeria";
 import { fieldMessages as say, register } from "@/data/register";
 import { OLDEST_AGE, parseDate } from "./dates";
 import { phoneProblem, type CountryCode } from "./phone";
+import { HOME_COUNTRY, countries } from "./places";
 
 /*
  * What the registration form accepts, written with yup the way CareTracker's forms are. Every
@@ -10,7 +11,7 @@ import { phoneProblem, type CountryCode } from "./phone";
  * registrations must run them again.
  */
 
-const { gender, country } = register.fields;
+const { gender } = register.fields;
 
 export const registerSchema = yup.object({
   // 1. Personal Info
@@ -45,8 +46,13 @@ export const registerSchema = yup.object({
   gender: yup.string().required(say.gender).oneOf(gender.options, say.gender),
 
   // 2. Location
-  country: yup.string().required().oneOf([country.value]),
-  state: yup.string().required(say.state).oneOf(nigerianStates, say.state),
+  country: yup.string().required().oneOf(countries),
+  /** Outside Nigeria the form offers the chosen country's own list (lib/places.ts), so only being empty is wrong. */
+  state: yup
+    .string()
+    .trim()
+    .required(say.state)
+    .when("country", { is: HOME_COUNTRY, then: (state) => state.oneOf(nigerianStates, say.state) }),
   city: yup.string().trim().required(say.city),
 
   // 3. Payment
@@ -65,7 +71,7 @@ export const emptyRegistration: RegisterValues = {
   phoneCountry: "NG",
   dob: "",
   gender: "",
-  country: country.value,
+  country: HOME_COUNTRY,
   state: "",
   city: "",
   payMethod: "online",

@@ -77,8 +77,8 @@ export default function HeaderBar({ pathname }: { pathname: string | null }) {
       {/* 66px tall: 8px of padding around 48px controls. */}
       <nav
         aria-label="Main"
-        // The logo stands at the top left of the page (page-logo.tsx), so below desktop the bar keeps to the right.
-        className="pointer-events-auto relative z-10 mt-3 flex items-center gap-2 self-start rounded-full border border-hairline bg-white/72 p-2 shadow-[0_8px_24px_rgb(101_67_33/0.08)] backdrop-blur-lg max-lg:ml-auto"
+        // The logo stands at the top left of the page (page-logo.tsx), so where a centred bar would touch it, the bar keeps to the right.
+        className="pointer-events-auto relative z-10 mt-3 flex items-center gap-2 self-start rounded-full border border-hairline bg-white/72 p-2 shadow-[0_8px_24px_rgb(101_67_33/0.08)] backdrop-blur-lg max-[1139.98px]:ml-auto"
       >
         {/* Desktop navigation with a shared sliding active/hover background. */}
         <LayoutGroup id="header-navigation">
@@ -96,6 +96,7 @@ export default function HeaderBar({ pathname }: { pathname: string | null }) {
                 <li key={item.href}>
                   <SectionLink
                     href={item.href}
+                    {...(item.external && { target: "_blank", rel: "noopener" })}
                     aria-current={active ? "page" : undefined}
                     onMouseEnter={() => setHoveredLink(item.href)}
                     className="title-4 relative isolate flex min-h-10 items-center rounded-full px-3 py-2 whitespace-nowrap"
@@ -113,6 +114,7 @@ export default function HeaderBar({ pathname }: { pathname: string | null }) {
                     )}
 
                     <span>{item.label}</span>
+                    {item.external && <span className="sr-only"> (opens in a new tab)</span>}
                   </SectionLink>
                 </li>
               );

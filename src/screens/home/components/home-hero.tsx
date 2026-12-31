@@ -10,7 +10,7 @@ import HeroStage from "./hero-stage";
  * Three blocks: the words, the call to action, and the picture. On a phone they come in that
  * order with the start date after the picture, so the Register button is on the first screen.
  * From desktop up the words and the call to action share the left half, and the right half is
- * the picture: the team and eight shoes that take turns in one frame, each put together from pieces (see
+ * the picture: the team, the workshop and eight shoes that take turns in one frame, each put together from pieces (see
  * hero-stage.tsx). The words and buttons sit above the picture's layer and never move.
  *
  * `data-buybar-start` marks this as the block the phone's sticky Register bar waits to see leave.
